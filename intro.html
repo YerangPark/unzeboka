@@ -1,6 +1,10 @@
 <!doctype html>
 <html lang="ko">
-<script>document.documentElement.classList.add('js')</script>
+<script>
+  document.documentElement.classList.add('js');
+  // 소개를 한 번 봤으면 다음부터 메인(/)에서 다시 여기로 보내지 않아요
+  try { localStorage.setItem('seenIntro', '1'); } catch (e) {}
+</script>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">

@@ -3,6 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>
+    // 처음 온 사람은 소개 페이지로 보내요. 모임 링크로 왔거나 한 번이라도 써 본 사람은 그대로 둬요
+    (function () {
+      try {
+        if (new URLSearchParams(location.search).has('room')) return;
+        var s = localStorage;
+        if (s.getItem('seenIntro') || s.getItem('recentRooms')) return;
+        for (var i = 0; i < s.length; i++) if (/^(name|host|hostKey):/.test(s.key(i))) return;
+        location.replace('/intro');
+      } catch (e) { /* 저장공간을 못 쓰는 브라우저는 그냥 메인을 보여줘요 */ }
+    })();
+  </script>
   <title>언제보까</title>
   <meta name="description" content="안 되는 날에 X만 치면, 다 같이 되는 날이 보여요.">
   <meta name="theme-color" content="#ffffff">
